@@ -8,10 +8,10 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f1ea;--fg:#111;--card:#fff;--mut:#6b675e;--acc:#c6ff00;--accfg:#111;--line:#d8d3c8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0c;--fg:#f2efe6;--card:#151517;--mut:#8d8a82;--line:#2a2a2d}}
-:root[data-theme="dark"]{--bg:#0b0b0c;--fg:#f2efe6;--card:#151517;--mut:#8d8a82;--line:#2a2a2d}
+:root[data-theme="dark"]{--bg:#fbfbff;--fg:#f2efe6;--card:#151517;--mut:#8d8a82;--line:#2a2a2d}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background-color:var(--bg);background-image:url("/images/cinema-backdrop.svg"),radial-gradient(ellipse at 50% 0%,rgba(198,255,0,.06),transparent 55%);background-size:cover,auto;background-attachment:fixed;color:var(--fg);font-family:"Helvetica Neue",Arial,sans-serif}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .mq{background:var(--acc);color:var(--accfg);overflow:hidden;white-space:nowrap;font-weight:800;font-size:12px;letter-spacing:.15em;padding:7px 0}
 .mq span{display:inline-block;padding-left:100%;animation:m 28s linear infinite}
@@ -35,9 +35,8 @@ nav button{margin-left:18px;font-weight:700;font-size:13px;letter-spacing:.08em;
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding:0 5vw 60px}
 .card{background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:var(--fg)}
-.art{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:10px}
-.art i{font-size:70px;font-style:normal}
-.art b{font-size:22px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;line-height:1}
+.art{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--card)}
+.art svg{display:block;width:100%;height:100%}
 .tag{position:absolute;top:10px;left:10px;background:var(--acc);color:var(--accfg);font-size:10px;font-weight:800;padding:3px 8px;letter-spacing:.1em}
 .info{padding:12px 14px}
 .info h3{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
@@ -48,6 +47,12 @@ nav button{margin-left:18px;font-weight:700;font-size:13px;letter-spacing:.08em;
 .box{background:var(--bg);border:1px solid var(--fg);max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}
 .x{position:absolute;right:14px;top:10px;font-size:26px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gallery{display:grid;gap:10px;align-content:start}
+.gallery-hero{width:100%}
+.gallery-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gallery-thumb{padding:0;aspect-ratio:4/5;border:1px solid var(--line);overflow:hidden}
+.gallery-thumb.on{border:3px solid var(--acc)}
+.gallery-thumb .tag{display:none}
 @media(max-width:620px){.two{grid-template-columns:1fr}}
 .sz{display:flex;gap:6px;margin:12px 0}.sz button{border:1px solid var(--fg);width:44px;height:40px;font-weight:700}.sz button.on{background:var(--fg);color:var(--bg)}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--fg);z-index:21;transform:translateX(100%);transition:.3s;padding:22px;display:flex;flex-direction:column}
@@ -59,41 +64,28 @@ input,select{width:100%;padding:11px;margin:5px 0;background:var(--card);color:v
 footer{padding:40px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 .big{font-size:clamp(40px,10vw,120px);font-weight:900;letter-spacing:-.05em;color:var(--fg);font-style:italic;margin:0 0 10px}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--acc);color:var(--accfg);padding:10px 20px;font-weight:800;z-index:30;display:none}
-.px{position:relative;background-size:cover;background-position:center;background-attachment:fixed;--fg:#f2efe6;--mut:#bdb9ad;--bg:#0b0b0c;--line:#3a3a3d;color:var(--fg)}
-.px::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,5,6,.35),rgba(5,5,6,.72));z-index:0}
-.px>*{position:relative;z-index:1}
-.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
-.shopbg{background:linear-gradient(color-mix(in srgb,var(--bg) 88%,transparent),color-mix(in srgb,var(--bg) 94%,transparent)),url(/img/bg-shop.svg) center/cover fixed}
-.story{padding:12vw 5vw;border-bottom:1px solid var(--line)}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.three div{border:1px solid var(--line);padding:20px;background:rgba(0,0,0,.4)}.three b{color:var(--acc);font-size:30px}.three p{color:var(--mut);margin:6px 0 0}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
-.art img.h{opacity:0}.card:hover .art img.h{opacity:1}
-.th{display:flex;gap:8px;margin-top:8px}.th img{width:64px;height:80px;object-fit:cover;border:1px solid var(--line);cursor:pointer}
-@media(hover:none){.px,.shopbg{background-attachment:scroll}}
 </style>
 </head>
 <body>
 <div class="mq"><span>LIMITED RUNS ONLY ✦ NEVER RESTOCKED ✦ PRINTED &amp; EMBROIDERED ✦ FREE SHIPPING OVER ₹3,999 ✦ INSPIRED BY THE BIG SCREEN ✦ LIMITED RUNS ONLY ✦ NEVER RESTOCKED ✦</span></div>
 <header>
-  <div class="logo">REEL<b>CULT</b></div>
+  <div class="logo">REAL<b>CULT</b></div>
   <nav><a href="/" style="margin-left:18px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none">Shop</a><button onclick="openCart()">Bag (<span id="cc">0</span>)</button></nav>
 </header>
 
 <main id="shop">
-  <section class="hero px" style="background-image:url(/img/bg-hero.svg)">
+  <section class="hero">
     <h1>Wear the<br><em>final cut.</em></h1>
     <p>Limited-edition printed and embroidered apparel, shoes and wall posters inspired by cinema. Every drop is numbered. When it’s gone, it’s gone.</p>
     <div class="cd" id="cd"></div>
     <button class="btn a" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Shop the drop</button>
   </section>
-  <div class="shopbg"><div style="padding:22px 5vw 0"><input id="q" placeholder="Search the collection…" oninput="render()" style="max-width:420px"></div><div class="bar" id="bar"></div>
-  <div class="grid" id="grid"></div></div>
-  <section class="px story" style="background-image:url(/img/bg-story.svg)"><h2 class="big">THE CULT CODE</h2><div class="three"><div><b>01</b><h3>Numbered editions</h3><p>Every piece is numbered and capped. When an edition sells out, it never returns.</p></div><div><b>02</b><h3>Printed &amp; embroidered</h3><p>Screen prints and stitched details on heavyweight fabric, finished by hand.</p></div><div><b>03</b><h3>Made for cinema lovers</h3><p>Original designs inspired by the mood, colour and drama of the big screen.</p></div></div></section>
+  <div class="bar" id="bar"></div>
+  <div class="grid" id="grid"></div>
 </main>
 
 
-<footer class="px" style="background-image:url(/img/bg-footer.svg);padding-top:80px">© 2026 REELCULT — Original designs inspired by cinema. Not affiliated with any studio.</footer>
+<footer>© 2026 REALCULT — Original designs inspired by cinema. Not affiliated with any studio.</footer>
 
 <div class="ov" id="pm"><div class="box" id="pb"></div></div>
 <div class="ov" id="co"><div class="box" style="max-width:460px"><button class="x" onclick="closeAll()">×</button><h3>Checkout</h3><input id="cn" placeholder="Full name"><input id="ce" placeholder="Email"><input id="ca" placeholder="Shipping address"><select id="cp" onchange="upiShow()"><option>UPI</option><option>Cash on delivery</option></select><p id="ct"></p><div id="upi" style="display:none;text-align:center"></div><button class="btn a" onclick="placeOrder()">Place order</button></div></div>
@@ -108,16 +100,26 @@ try{S.cart=JSON.parse(localStorage.getItem("rc_cart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("rc_cart",JSON.stringify(S.cart))}catch(e){}}
 const $=id=>document.getElementById(id),inr=n=>"₹"+n.toLocaleString("en-IN");
 function toast(t){const e=$("ts");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",1800)}
-function artOld(p){return `<div class="art" style="background:linear-gradient(145deg,hsl(${p.hue},85%,45%),hsl(${(p.hue+60)%360},70%,12%))"><span class="tag">${p.edition-p.sold<=0?"SOLD OUT":"No. "+(p.sold+1)+" / "+p.edition}</span><i>${ICON[p.cat]||"🎬"}</i><b>${p.name.split(" ").slice(0,2).join(" ")}</b></div>`}
+function escXml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]))}
+function art(p,variant=0){
+  const hue=Number(p.hue)||160, name=escXml(p.name), shortName=escXml(String(p.name).slice(0,25)), cat=p.cat||"Posters", transform=variant==1?"rotate(7 300 360)":variant==2?"translate(-25 -35) scale(1.16)":"";
+  let shape;
+  if(cat=="Shoes")shape=`<path d="M170 395q45 8 82-35l39-70q16-28 43-17l36 60q24 40 77 54l52 24q17 8 17 26v28H160v-35q0-30 10-35z" fill="#e8e4d9" stroke="#111" stroke-width="12" stroke-linejoin="round"/><path d="M290 327q44 42 100 48m-170 99h282" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/><path d="m335 344 24 19m-42-5 24 19m-42-5 24 19" stroke="#c6ff00" stroke-width="8"/>`;
+  else if(cat=="Trousers")shape=`<path d="M205 170h190l-16 180 38 205h-89l-32-150-31 150h-90l42-205z" fill="#e8e4d9" stroke="#111" stroke-width="12" stroke-linejoin="round"/><path d="M300 180v205m-80-170h160" fill="none" stroke="#111" stroke-width="10"/><path d="M250 245h38v44h-38zm72 0h38v44h-38z" fill="#c6ff00" stroke="#111" stroke-width="7"/>`;
+  else if(cat=="Posters")shape=`<rect x="185" y="130" width="230" height="360" rx="4" fill="#e8e4d9" stroke="#111" stroke-width="12"/><rect x="211" y="156" width="178" height="255" fill="#17171a"/><circle cx="300" cy="275" r="65" fill="#c6ff00"/><path d="M212 365 270 300l42 48 36-39 41 52v50H212z" fill="#d55b3d"/><path d="M212 433h178" stroke="#111" stroke-width="10"/>`;
+  else if(cat=="Hoodies")shape=`<path d="M247 166q53-76 106 0l38 30 81 53-39 84-48-25 16 195H199l16-195-48 25-39-84 81-53z" fill="#e8e4d9" stroke="#111" stroke-width="12" stroke-linejoin="round"/><path d="M247 166q53 92 106 0m-53 40v78m-59 35h118v67H241z" fill="none" stroke="#111" stroke-width="10"/><path d="M273 328h54v45h-54z" fill="#c6ff00" stroke="#111" stroke-width="7"/>`;
+  else shape=`<path d="m220 170 80 40 80-40 83 63-45 87-43-23 23 228H202l23-228-43 23-45-87z" fill="#e8e4d9" stroke="#111" stroke-width="12" stroke-linejoin="round"/><path d="m220 170 80 94 80-94m-80 94v225" fill="none" stroke="#111" stroke-width="10"/><path d="M278 317h44v42h-44z" fill="#c6ff00" stroke="#111" stroke-width="7"/>`;
+  return `<div class="art"><svg viewBox="0 0 600 740" role="img" aria-label="${name}, view ${variant+1}" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="740" fill="hsl(${hue} 32% 18%)"/><circle cx="${variant==1?470:105}" cy="${variant==2?200:120}" r="190" fill="hsl(${(hue+45)%360} 75% 48%)" opacity=".58"/><path d="M0 590 600 430v310H0z" fill="#0b0b0c" opacity=".65"/><path d="M24 24h552v692H24z" fill="none" stroke="#c6ff00" stroke-width="2" opacity=".45"/><text x="42" y="68" fill="#c6ff00" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">REALCULT / DROP 01</text><g transform="${transform}">${shape}</g><text x="40" y="635" fill="#f2efe6" font-family="Arial,sans-serif" font-size="27" font-weight="900">${shortName}</text><text x="42" y="675" fill="#c6ff00" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">LIMITED CINEMA STREETWEAR</text></svg><span class="tag">${p.edition-p.sold<=0?"SOLD OUT":"No. "+(p.sold+1)+" / "+p.edition}</span></div>`
+}
+let galleryIndex=0;
+function setProductImage(index){galleryIndex=index;$("galleryHero").innerHTML=art(cur,index);[...$("galleryRail").children].forEach((b,i)=>b.classList.toggle("on",i==index))}
 function render(){
   $("bar").innerHTML=CATS.map(c=>`<button class="chip ${c==cat?"on":""}" onclick="cat='${c}';render()">${c}</button>`).join("");
-  $("grid").innerHTML=S.products.filter(p=>(cat=="All"||p.cat==cat)&&(!$("q").value||p.name.toLowerCase().includes($("q").value.toLowerCase()))).map(p=>{const left=p.edition-p.sold;return `<div class="card" onclick="openP(${p.id})">${art(p)}<div class="info"><h3>${p.name}</h3><small>${p.cat} · ${inr(p.price)}</small><div class="stock"><div style="width:${Math.max(0,left/p.edition*100)}%"></div></div><small>${left>0?left+" left":"Sold out"}</small></div></div>`}).join("");
+  $("grid").innerHTML=S.products.filter(p=>cat=="All"||p.cat==cat).map(p=>{const left=p.edition-p.sold;return `<div class="card" onclick="openP(${p.id})">${art(p)}<div class="info"><h3>${p.name}</h3><small>${p.cat} · ${inr(p.price)}</small><div class="stock"><div style="width:${Math.max(0,left/p.edition*100)}%"></div></div><small>${left>0?left+" left":"Sold out"}</small></div></div>`}).join("");
   $("cc").textContent=S.cart.reduce((a,c)=>a+c.q,0);
 }
-function art(p){const im=p.images||[];if(!im.length)return artOld(p);return `<div class="art"><img src="${im[0]}" alt="${p.name}" loading="lazy">${im[1]?`<img class="h" src="${im[1]}" alt="" loading="lazy">`:""}<span class="tag">${p.edition-p.sold<=0?"SOLD OUT":"No. "+(p.sold+1)+" / "+p.edition}</span></div>`}
-function gal(p){const im=p.images||[];if(!im.length)return artOld(p);return `<div><div class="art"><img id="gm" src="${im[0]}" alt="${p.name}"></div><div class="th">${im.map((u,i)=>`<img src="${u}" onclick="$('gm').src='${u}'" alt="view ${i+1}">`).join("")}</div></div>`}
-function openP(id){cur=S.products.find(p=>p.id==id);sz="M";const left=cur.edition-cur.sold;const sizes=cur.cat=="Shoes"?["7","8","9","10","11"]:cur.cat=="Posters"?["A2","A1"]:["S","M","L","XL"];sz=sizes[1]||sizes[0];
-  $("pb").innerHTML=`<button class="x" onclick="closeAll()">×</button><div class="two">${gal(cur)}<div><h2 style="margin:0;text-transform:uppercase">${cur.name}</h2><p style="color:var(--mut)">Limited edition of ${cur.edition}. ${["Shirts","T-Shirts","Hoodies","Trousers"].includes(cur.cat)?"Premium cotton, screen printed with embroidered detailing.":cur.cat=="Shoes"?"Hand-finished with printed upper and embroidered tongue.":"Museum-grade matte print on 300gsm paper."}</p><h3>${inr(cur.price)}</h3><div class="sz" id="szs">${sizes.map(s=>`<button class="${s==sz?"on":""}" onclick="sz='${s}';[...$('szs').children].forEach(b=>b.classList.toggle('on',b.textContent==sz))">${s}</button>`).join("")}</div><button class="btn a" ${left<=0?"disabled":""} onclick="addCart()">${left>0?"Add to bag":"Sold out"}</button></div></div>`;
+function openP(id){cur=S.products.find(p=>p.id==id);sz="M";galleryIndex=0;const left=cur.edition-cur.sold;const sizes=cur.cat=="Shoes"?["7","8","9","10","11"]:cur.cat=="Posters"?["A2","A1"]:["S","M","L","XL"];sz=sizes[1]||sizes[0];
+  $("pb").innerHTML=`<button class="x" onclick="closeAll()">×</button><div class="two"><div class="gallery"><div class="gallery-hero" id="galleryHero">${art(cur,0)}</div><div class="gallery-rail" id="galleryRail">${[0,1,2].map(i=>`<button class="gallery-thumb ${i==0?"on":""}" aria-label="View ${i+1}" onclick="setProductImage(${i})">${art(cur,i)}</button>`).join("")}</div></div><div><h2 style="margin:0;text-transform:uppercase">${cur.name}</h2><p style="color:var(--mut)">Limited edition of ${cur.edition}. ${["Shirts","T-Shirts","Hoodies","Trousers"].includes(cur.cat)?"Premium cotton, screen printed with embroidered detailing.":cur.cat=="Shoes"?"Hand-finished with printed upper and embroidered tongue.":"Museum-grade matte print on 300gsm paper."}</p><h3>${inr(cur.price)}</h3><div class="sz" id="szs">${sizes.map(s=>`<button class="${s==sz?"on":""}" onclick="sz='${s}';[...$('szs').children].forEach(b=>b.classList.toggle('on',b.textContent==sz))">${s}</button>`).join("")}</div><button class="btn a" ${left<=0?"disabled":""} onclick="addCart()">${left>0?"Add to bag":"Sold out"}</button></div></div>`;
   $("pm").classList.add("on")}
 function addCart(){const k=cur.id+sz,f=S.cart.find(c=>c.k==k);f?f.q++:S.cart.push({k,id:cur.id,sz,q:1});save();closeAll();render();toast("Added to bag");openCart()}
 function openCart(){closeAll();const l=S.cart.map((c,i)=>{const p=S.products.find(x=>x.id==c.id);return `<div class="row"><span>${p.name}<br><small>Size ${c.sz} × ${c.q}</small></span><span>${inr(p.price*c.q)}<br><button onclick="S.cart.splice(${i},1);save();openCart();render()" style="color:var(--mut);font-size:12px">remove</button></span></div>`}).join("");
