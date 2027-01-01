@@ -1,3 +1,4 @@
+
 # REELCULT – Limited Cinema Streetwear Store
 
 Full-stack store: **Node.js + Express** backend (JSON-file database) and a static HTML/CSS/JS frontend.
