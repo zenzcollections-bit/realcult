@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REALCULT — Limited Cinema Streetwear</title>
+<meta name="claude:search" content="REALCULT is a limited-edition streetwear and poster store inspired by cinema. Browse printed and embroidered shirts, tees, hoodies, shoes, trousers and wall posters, add to cart, check out, and manage stock and orders from a built-in admin panel at #admin. Dark film-noir look with acid-lime accents, similar to a modern streetwear drop shop.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f1ea;--fg:#111;--card:#fff;--mut:#6b675e;--acc:#c6ff00;--accfg:#111;--line:#d8d3c8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0c;--fg:#f2efe6;--card:#151517;--mut:#8d8a82;--line:#2a2a2d}}
+:root[data-theme="dark"]{--bg:#0b0b0c;--fg:#f2efe6;--card:#151517;--mut:#8d8a82;--line:#2a2a2d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.mq{background:var(--acc);color:var(--accfg);overflow:hidden;white-space:nowrap;font-weight:800;font-size:12px;letter-spacing:.15em;padding:7px 0}
+.mq span{display:inline-block;padding-left:100%;animation:m 28s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;font-style:italic}
+.logo b{background:var(--acc);color:var(--accfg);padding:0 6px;margin-left:2px}
+nav button{margin-left:18px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hero{padding:9vw 5vw 6vw;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(48px,13vw,170px);line-height:.85;margin:0;font-weight:900;letter-spacing:-.05em;text-transform:uppercase}
+.hero h1 em{color:var(--acc);-webkit-text-stroke:2px var(--fg);font-style:normal}
+.hero p{max-width:520px;color:var(--mut);margin:20px 0}
+.cd{display:flex;gap:10px;margin:18px 0}
+.cd div{border:1px solid var(--fg);padding:8px 14px;text-align:center;font-weight:900;font-size:26px}
+.cd small{display:block;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:.1em}
+.btn{background:var(--fg);color:var(--bg);padding:13px 26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.btn.a{background:var(--acc);color:var(--accfg)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:22px 5vw}
+.chip{border:1px solid var(--fg);padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.chip.on{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding:0 5vw 60px}
+.card{background:var(--card);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--fg)}
+.art{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:10px}
+.art i{font-size:70px;font-style:normal}
+.art b{font-size:22px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;line-height:1}
+.tag{position:absolute;top:10px;left:10px;background:var(--acc);color:var(--accfg);font-size:10px;font-weight:800;padding:3px 8px;letter-spacing:.1em}
+.info{padding:12px 14px}
+.info h3{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.info small{color:var(--mut)}
+.stock{height:4px;background:var(--line);margin-top:8px}.stock div{height:100%;background:var(--acc)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.box{background:var(--bg);border:1px solid var(--fg);max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}
+.x{position:absolute;right:14px;top:10px;font-size:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.sz{display:flex;gap:6px;margin:12px 0}.sz button{border:1px solid var(--fg);width:44px;height:40px;font-weight:700}.sz button.on{background:var(--fg);color:var(--bg)}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--fg);z-index:21;transform:translateX(100%);transition:.3s;padding:22px;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .list{flex:1;overflow:auto}
+.row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+input,select{width:100%;padding:11px;margin:5px 0;background:var(--card);color:var(--fg);border:1px solid var(--line);font:inherit}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+footer{padding:40px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.big{font-size:clamp(40px,10vw,120px);font-weight:900;letter-spacing:-.05em;color:var(--fg);font-style:italic;margin:0 0 10px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--acc);color:var(--accfg);padding:10px 20px;font-weight:800;z-index:30;display:none}
+.px{position:relative;background-size:cover;background-position:center;background-attachment:fixed;--fg:#f2efe6;--mut:#bdb9ad;--bg:#0b0b0c;--line:#3a3a3d;color:var(--fg)}
+.px::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,5,6,.35),rgba(5,5,6,.72));z-index:0}
+.px>*{position:relative;z-index:1}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+.shopbg{background:linear-gradient(color-mix(in srgb,var(--bg) 88%,transparent),color-mix(in srgb,var(--bg) 94%,transparent)),url(/img/bg-shop.svg) center/cover fixed}
+.story{padding:12vw 5vw;border-bottom:1px solid var(--line)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.three div{border:1px solid var(--line);padding:20px;background:rgba(0,0,0,.4)}.three b{color:var(--acc);font-size:30px}.three p{color:var(--mut);margin:6px 0 0}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.art img.h{opacity:0}.card:hover .art img.h{opacity:1}
+.th{display:flex;gap:8px;margin-top:8px}.th img{width:64px;height:80px;object-fit:cover;border:1px solid var(--line);cursor:pointer}
+@media(hover:none){.px,.shopbg{background-attachment:scroll}}
+</style>
+</head>
+<body>
+<div class="mq"><span>LIMITED RUNS ONLY ✦ NEVER RESTOCKED ✦ PRINTED &amp; EMBROIDERED ✦ FREE SHIPPING OVER ₹3,999 ✦ INSPIRED BY THE BIG SCREEN ✦ LIMITED RUNS ONLY ✦ NEVER RESTOCKED ✦</span></div>
+<header>
+  <div class="logo">REEL<b>CULT</b></div>
+  <nav><a href="/" style="margin-left:18px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none">Shop</a><button onclick="openCart()">Bag (<span id="cc">0</span>)</button></nav>
+</header>
+
+<main id="shop">
+  <section class="hero px" style="background-image:url(/img/bg-hero.svg)">
+    <h1>Wear the<br><em>final cut.</em></h1>
+    <p>Limited-edition printed and embroidered apparel, shoes and wall posters inspired by cinema. Every drop is numbered. When it’s gone, it’s gone.</p>
+    <div class="cd" id="cd"></div>
+    <button class="btn a" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Shop the drop</button>
+  </section>
+  <div class="shopbg"><div style="padding:22px 5vw 0"><input id="q" placeholder="Search the collection…" oninput="render()" style="max-width:420px"></div><div class="bar" id="bar"></div>
+  <div class="grid" id="grid"></div></div>
+  <section class="px story" style="background-image:url(/img/bg-story.svg)"><h2 class="big">THE CULT CODE</h2><div class="three"><div><b>01</b><h3>Numbered editions</h3><p>Every piece is numbered and capped. When an edition sells out, it never returns.</p></div><div><b>02</b><h3>Printed &amp; embroidered</h3><p>Screen prints and stitched details on heavyweight fabric, finished by hand.</p></div><div><b>03</b><h3>Made for cinema lovers</h3><p>Original designs inspired by the mood, colour and drama of the big screen.</p></div></div></section>
+</main>
+
+
+<footer class="px" style="background-image:url(/img/bg-footer.svg);padding-top:80px">© 2026 REELCULT — Original designs inspired by cinema. Not affiliated with any studio.</footer>
+
+<div class="ov" id="pm"><div class="box" id="pb"></div></div>
+<div class="ov" id="co"><div class="box" style="max-width:460px"><button class="x" onclick="closeAll()">×</button><h3>Checkout</h3><input id="cn" placeholder="Full name"><input id="ce" placeholder="Email"><input id="ca" placeholder="Shipping address"><select id="cp" onchange="upiShow()"><option>UPI</option><option>Cash on delivery</option></select><p id="ct"></p><div id="upi" style="display:none;text-align:center"></div><button class="btn a" onclick="placeOrder()">Place order</button></div></div>
+<div class="drawer" id="dr"><button class="x" onclick="closeAll()">×</button><h3>Your bag</h3><div class="list" id="cl"></div><p id="tot" style="font-weight:800"></p><button class="btn a" onclick="checkout()">Checkout</button></div>
+<div class="toast" id="ts"></div>
+
+<script>
+const CATS=["All","Shirts","T-Shirts","Hoodies","Shoes","Trousers","Posters"];
+const ICON={Shirts:"👔","T-Shirts":"👕",Hoodies:"🧥",Shoes:"👟",Trousers:"👖",Posters:"🖼️"};
+let S={products:[],orders:[],cart:[]},cat="All",cur=null,sz="M";
+try{S.cart=JSON.parse(localStorage.getItem("rc_cart")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("rc_cart",JSON.stringify(S.cart))}catch(e){}}
+const $=id=>document.getElementById(id),inr=n=>"₹"+n.toLocaleString("en-IN");
+function toast(t){const e=$("ts");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",1800)}
+function artOld(p){return `<div class="art" style="background:linear-gradient(145deg,hsl(${p.hue},85%,45%),hsl(${(p.hue+60)%360},70%,12%))"><span class="tag">${p.edition-p.sold<=0?"SOLD OUT":"No. "+(p.sold+1)+" / "+p.edition}</span><i>${ICON[p.cat]||"🎬"}</i><b>${p.name.split(" ").slice(0,2).join(" ")}</b></div>`}
+function render(){
+  $("bar").innerHTML=CATS.map(c=>`<button class="chip ${c==cat?"on":""}" onclick="cat='${c}';render()">${c}</button>`).join("");
+  $("grid").innerHTML=S.products.filter(p=>(cat=="All"||p.cat==cat)&&(!$("q").value||p.name.toLowerCase().includes($("q").value.toLowerCase()))).map(p=>{const left=p.edition-p.sold;return `<div class="card" onclick="openP(${p.id})">${art(p)}<div class="info"><h3>${p.name}</h3><small>${p.cat} · ${inr(p.price)}</small><div class="stock"><div style="width:${Math.max(0,left/p.edition*100)}%"></div></div><small>${left>0?left+" left":"Sold out"}</small></div></div>`}).join("");
+  $("cc").textContent=S.cart.reduce((a,c)=>a+c.q,0);
+}
+function art(p){const im=p.images||[];if(!im.length)return artOld(p);return `<div class="art"><img src="${im[0]}" alt="${p.name}" loading="lazy">${im[1]?`<img class="h" src="${im[1]}" alt="" loading="lazy">`:""}<span class="tag">${p.edition-p.sold<=0?"SOLD OUT":"No. "+(p.sold+1)+" / "+p.edition}</span></div>`}
+function gal(p){const im=p.images||[];if(!im.length)return artOld(p);return `<div><div class="art"><img id="gm" src="${im[0]}" alt="${p.name}"></div><div class="th">${im.map((u,i)=>`<img src="${u}" onclick="$('gm').src='${u}'" alt="view ${i+1}">`).join("")}</div></div>`}
+function openP(id){cur=S.products.find(p=>p.id==id);sz="M";const left=cur.edition-cur.sold;const sizes=cur.cat=="Shoes"?["7","8","9","10","11"]:cur.cat=="Posters"?["A2","A1"]:["S","M","L","XL"];sz=sizes[1]||sizes[0];
+  $("pb").innerHTML=`<button class="x" onclick="closeAll()">×</button><div class="two">${gal(cur)}<div><h2 style="margin:0;text-transform:uppercase">${cur.name}</h2><p style="color:var(--mut)">Limited edition of ${cur.edition}. ${["Shirts","T-Shirts","Hoodies","Trousers"].includes(cur.cat)?"Premium cotton, screen printed with embroidered detailing.":cur.cat=="Shoes"?"Hand-finished with printed upper and embroidered tongue.":"Museum-grade matte print on 300gsm paper."}</p><h3>${inr(cur.price)}</h3><div class="sz" id="szs">${sizes.map(s=>`<button class="${s==sz?"on":""}" onclick="sz='${s}';[...$('szs').children].forEach(b=>b.classList.toggle('on',b.textContent==sz))">${s}</button>`).join("")}</div><button class="btn a" ${left<=0?"disabled":""} onclick="addCart()">${left>0?"Add to bag":"Sold out"}</button></div></div>`;
+  $("pm").classList.add("on")}
+function addCart(){const k=cur.id+sz,f=S.cart.find(c=>c.k==k);f?f.q++:S.cart.push({k,id:cur.id,sz,q:1});save();closeAll();render();toast("Added to bag");openCart()}
+function openCart(){closeAll();const l=S.cart.map((c,i)=>{const p=S.products.find(x=>x.id==c.id);return `<div class="row"><span>${p.name}<br><small>Size ${c.sz} × ${c.q}</small></span><span>${inr(p.price*c.q)}<br><button onclick="S.cart.splice(${i},1);save();openCart();render()" style="color:var(--mut);font-size:12px">remove</button></span></div>`}).join("");
+  $("cl").innerHTML=l||"<p style='color:var(--mut)'>Your bag is empty.</p>";$("tot").textContent="Total: "+inr(total());$("dr").classList.add("on")}
+function total(){return S.cart.reduce((a,c)=>a+S.products.find(p=>p.id==c.id).price*c.q,0)}
+function checkout(){if(!S.cart.length)return toast("Bag is empty");closeAll();$("ct").textContent="Total: "+inr(total());$("co").classList.add("on");upiShow()}
+async function placeOrder(){const n=$("cn").value.trim(),e=$("ce").value.trim(),a=$("ca").value.trim();if(!n||!e||!a)return toast("Fill all fields");
+  try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,email:e,address:a,pay:$("cp").value,utr:($("utr")||{}).value||"",items:S.cart.map(c=>({id:c.id,sz:c.sz,q:c.q}))})});const d=await r.json();if(!r.ok)return toast(d.error||"Order failed");S.cart=[];save();closeAll();await load();toast("Order "+d.id+" placed! 🎬")}catch(x){toast("Server error")}}
+async function upiShow(){const b=$("upi");if($("cp").value!="UPI"){b.style.display="none";return}
+  try{const d=await(await fetch("/api/upi-intent",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:S.cart.map(c=>({id:c.id,q:c.q}))})})).json();
+  b.style.display="block";if(!d.qr){b.innerHTML="<p style='color:var(--mut)'>UPI is not configured yet.</p>";return}
+  b.innerHTML=`<img src="${d.qr}" width="200" height="200" alt="UPI QR" style="background:#fff;padding:8px"><p style="margin:6px 0">Scan with any UPI app and pay <b>${inr(d.total)}</b> to <b>${d.name}</b></p><a class="btn" href="${d.link}" style="display:inline-block;text-decoration:none;margin-bottom:8px">Pay with UPI app</a><input id="utr" placeholder="Enter UTR / transaction ID after paying">`}catch(e){}}
+function closeAll(){["pm","co","dr"].forEach(i=>$(i).classList.remove("on"))}
+async function load(){try{S.products=await(await fetch("/api/products")).json();S.cart=S.cart.filter(c=>S.products.find(p=>p.id==c.id))}catch(e){toast("Server offline")}render()}
+const drop=Date.now()+1000*60*60*72;
+setInterval(()=>{let d=Math.max(0,drop-Date.now());const f=(n,l)=>`<div>${String(n).padStart(2,"0")}<small>${l}</small></div>`;$("cd").innerHTML=f(Math.floor(d/864e5),"DAYS")+f(Math.floor(d/36e5)%24,"HRS")+f(Math.floor(d/6e4)%60,"MIN")+f(Math.floor(d/1e3)%60,"SEC")},1000);
+load();
+</script>
+</body>
+</html>
